@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  CFBundleLocalizations is what offers the app in Arabic. It and the location keys stand here because an INFOPLIST_KEY_
+  setting builds without them and says nothing.
+
+  NSLocationDefaultAccuracyReduced makes the grant itself coarse, before the reader is asked.
+
+  BGTaskSchedulerPermittedIdentifiers and the fetch mode let the reminders be set again without the reader: iOS holds 64
+  waiting reminders an app.
+
+  UIAppFonts holds the file's name. QuranFace has the font's own name, which is another one.
+-->
+<plist version="1.0">
+<dict>
+	<key>AppGroup</key>
+	<string>group.$(WIRD_BUNDLE_ID)</string>
+	<key>BGTaskSchedulerPermittedIdentifiers</key>
+	<array>
+		<string>$(PRODUCT_BUNDLE_IDENTIFIER).refresh</string>
+	</array>
+	<key>CFBundleDisplayName</key>
+	<string>Wird</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>ar</string>
+	</array>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>NSCameraUsageDescription</key>
+	<string>Take a photo to use as a Program’s picture.</string>
+	<key>NSLocationDefaultAccuracyReduced</key>
+	<true/>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Wird uses your location to know when each prayer begins. It stays on this phone.</string>
+	<key>UIAppFonts</key>
+	<array>
+		<string>UthmanicHafs_V22.ttf</string>
+	</array>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>fetch</string>
+	</array>
+	<key>UIPrefersShowingLanguageSettings</key>
+	<true/>
+</dict>
+</plist>

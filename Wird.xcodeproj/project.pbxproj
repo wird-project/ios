@@ -1,0 +1,677 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		93ECE7BAD944A7501F3C53D6 /* WirdNotification.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = E24B50CBC82BD38F2A000015 /* WirdNotification.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		BB0000000000000000000004 /* WirdDomain in Frameworks */ = {isa = PBXBuildFile; productRef = BB0000000000000000000002 /* WirdDomain */; };
+		BB0000000000000000000005 /* WirdData in Frameworks */ = {isa = PBXBuildFile; productRef = BB0000000000000000000003 /* WirdData */; };
+		BB0000000000000000000009 /* WirdUI in Frameworks */ = {isa = PBXBuildFile; productRef = BB0000000000000000000008 /* WirdUI */; };
+		BB000000000000000000000A /* WirdUI in Frameworks */ = {isa = PBXBuildFile; productRef = BB0000000000000000000008 /* WirdUI */; };
+		BB0000000000000000000007 /* WirdStore in Frameworks */ = {isa = PBXBuildFile; productRef = BB0000000000000000000006 /* WirdStore */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		C4F5CFF7F64C27BA6BC7C157 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D9FCB9CA2FE0C9730052BE28 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C94F630981BBF43A6B25E122;
+			remoteInfo = WirdNotification;
+		};
+		D9FCB9E42FE0C9750052BE28 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D9FCB9CA2FE0C9730052BE28 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D9FCB9D12FE0C9730052BE28;
+			remoteInfo = Wird;
+		};
+		D9FCB9EE2FE0C9760052BE28 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D9FCB9CA2FE0C9730052BE28 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D9FCB9D12FE0C9730052BE28;
+			remoteInfo = Wird;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		2CBA47A78A0B02EF77A69532 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				93ECE7BAD944A7501F3C53D6 /* WirdNotification.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		D9FCB9D22FE0C9730052BE28 /* Wird.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Wird.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D9FCB9E32FE0C9750052BE28 /* WirdTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = WirdTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		D9FCB9ED2FE0C9760052BE28 /* WirdUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = WirdUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		E24B50CBC82BD38F2A000015 /* WirdNotification.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = WirdNotification.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		A5FAC18BAE18E761AA05C602 /* Exceptions for "WirdNotification" folder in "WirdNotification" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = C94F630981BBF43A6B25E122 /* WirdNotification */;
+		};
+		D9FCB9F52FE0C9760052BE28 /* Exceptions for "Wird" folder in "Wird" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Resources/Info.plist,
+			);
+			target = D9FCB9D12FE0C9730052BE28 /* Wird */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		8851142DA56FD885CE668A16 /* Config */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Config;
+			sourceTree = "<group>";
+		};
+		C6B74C6066377084BC6734C4 /* WirdNotification */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				A5FAC18BAE18E761AA05C602 /* Exceptions for "WirdNotification" folder in "WirdNotification" target */,
+			);
+			path = WirdNotification;
+			sourceTree = "<group>";
+		};
+		D9FCB9D42FE0C9730052BE28 /* Wird */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				D9FCB9F52FE0C9760052BE28 /* Exceptions for "Wird" folder in "Wird" target */,
+			);
+			path = Wird;
+			sourceTree = "<group>";
+		};
+		D9FCB9E62FE0C9750052BE28 /* WirdTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = WirdTests;
+			sourceTree = "<group>";
+		};
+		D9FCB9F02FE0C9760052BE28 /* WirdUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = WirdUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		BC988A01464070D7506BD22C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BB000000000000000000000A /* WirdUI in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D9FCB9CF2FE0C9730052BE28 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BB0000000000000000000004 /* WirdDomain in Frameworks */,
+				BB0000000000000000000005 /* WirdData in Frameworks */,
+				BB0000000000000000000007 /* WirdStore in Frameworks */,
+				BB0000000000000000000009 /* WirdUI in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D9FCB9E02FE0C9750052BE28 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D9FCB9EA2FE0C9760052BE28 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		D9FCB9C92FE0C9730052BE28 = {
+			isa = PBXGroup;
+			children = (
+				D9FCB9D42FE0C9730052BE28 /* Wird */,
+				D9FCB9E62FE0C9750052BE28 /* WirdTests */,
+				D9FCB9F02FE0C9760052BE28 /* WirdUITests */,
+				D9FCB9D32FE0C9730052BE28 /* Products */,
+				C6B74C6066377084BC6734C4 /* WirdNotification */,
+				8851142DA56FD885CE668A16 /* Config */,
+			);
+			sourceTree = "<group>";
+		};
+		D9FCB9D32FE0C9730052BE28 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				D9FCB9D22FE0C9730052BE28 /* Wird.app */,
+				D9FCB9E32FE0C9750052BE28 /* WirdTests.xctest */,
+				D9FCB9ED2FE0C9760052BE28 /* WirdUITests.xctest */,
+				E24B50CBC82BD38F2A000015 /* WirdNotification.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		C94F630981BBF43A6B25E122 /* WirdNotification */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C1033096FBDD1B772D495736 /* Build configuration list for PBXNativeTarget "WirdNotification" */;
+			buildPhases = (
+				DD608E9474A323CD18AE836D /* Sources */,
+				BC988A01464070D7506BD22C /* Frameworks */,
+				8E0EF8C64D34CEA1FAA4355A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				C6B74C6066377084BC6734C4 /* WirdNotification */,
+			);
+			name = WirdNotification;
+			packageProductDependencies = (
+				BB0000000000000000000008 /* WirdUI */,
+			);
+			productName = WirdNotification;
+			productReference = E24B50CBC82BD38F2A000015 /* WirdNotification.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		D9FCB9D12FE0C9730052BE28 /* Wird */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D9FCB9F62FE0C9760052BE28 /* Build configuration list for PBXNativeTarget "Wird" */;
+			buildPhases = (
+				AA0000000000000000000006 /* Check the corpus */,
+				D9FCB9CE2FE0C9730052BE28 /* Sources */,
+				D9FCB9CF2FE0C9730052BE28 /* Frameworks */,
+				D9FCB9D02FE0C9730052BE28 /* Resources */,
+				AA0000000000000000000004 /* Copy bundled Qurʾān database */,
+				AA0000000000000000000005 /* Copy mushaf font pack */,
+				2CBA47A78A0B02EF77A69532 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C1F2BFF9AC2B42E973EF8CC3 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				D9FCB9D42FE0C9730052BE28 /* Wird */,
+			);
+			name = Wird;
+			packageProductDependencies = (
+				BB0000000000000000000002 /* WirdDomain */,
+				BB0000000000000000000003 /* WirdData */,
+				BB0000000000000000000006 /* WirdStore */,
+				BB0000000000000000000008 /* WirdUI */,
+			);
+			productName = Wird;
+			productReference = D9FCB9D22FE0C9730052BE28 /* Wird.app */;
+			productType = "com.apple.product-type.application";
+		};
+		D9FCB9E22FE0C9750052BE28 /* WirdTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D9FCB9FB2FE0C9760052BE28 /* Build configuration list for PBXNativeTarget "WirdTests" */;
+			buildPhases = (
+				D9FCB9DF2FE0C9750052BE28 /* Sources */,
+				D9FCB9E02FE0C9750052BE28 /* Frameworks */,
+				D9FCB9E12FE0C9750052BE28 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D9FCB9E52FE0C9750052BE28 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				D9FCB9E62FE0C9750052BE28 /* WirdTests */,
+			);
+			name = WirdTests;
+			productName = WirdTests;
+			productReference = D9FCB9E32FE0C9750052BE28 /* WirdTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		D9FCB9EC2FE0C9760052BE28 /* WirdUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D9FCB9FE2FE0C9760052BE28 /* Build configuration list for PBXNativeTarget "WirdUITests" */;
+			buildPhases = (
+				D9FCB9E92FE0C9760052BE28 /* Sources */,
+				D9FCB9EA2FE0C9760052BE28 /* Frameworks */,
+				D9FCB9EB2FE0C9760052BE28 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D9FCB9EF2FE0C9760052BE28 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				D9FCB9F02FE0C9760052BE28 /* WirdUITests */,
+			);
+			name = WirdUITests;
+			productName = WirdUITests;
+			productReference = D9FCB9ED2FE0C9760052BE28 /* WirdUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		D9FCB9CA2FE0C9730052BE28 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2720;
+				LastUpgradeCheck = 2720;
+				TargetAttributes = {
+					D9FCB9D12FE0C9730052BE28 = {
+						CreatedOnToolsVersion = 26.5;
+					};
+					D9FCB9E22FE0C9750052BE28 = {
+						CreatedOnToolsVersion = 26.5;
+						TestTargetID = D9FCB9D12FE0C9730052BE28;
+					};
+					D9FCB9EC2FE0C9760052BE28 = {
+						CreatedOnToolsVersion = 26.5;
+						TestTargetID = D9FCB9D12FE0C9730052BE28;
+					};
+				};
+			};
+			buildConfigurationList = D9FCB9CD2FE0C9730052BE28 /* Build configuration list for PBXProject "Wird" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				ar,
+			);
+			mainGroup = D9FCB9C92FE0C9730052BE28;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				BB0000000000000000000001 /* XCLocalSwiftPackageReference "WirdKit" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = D9FCB9D32FE0C9730052BE28 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				D9FCB9D12FE0C9730052BE28 /* Wird */,
+				D9FCB9E22FE0C9750052BE28 /* WirdTests */,
+				D9FCB9EC2FE0C9760052BE28 /* WirdUITests */,
+				C94F630981BBF43A6B25E122 /* WirdNotification */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		8E0EF8C64D34CEA1FAA4355A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D9FCB9D02FE0C9730052BE28 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D9FCB9E12FE0C9750052BE28 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D9FCB9EB2FE0C9760052BE28 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		AA0000000000000000000004 /* Copy bundled Qurʾān database */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/scripts/bundle-quran",
+				"$(SRCROOT)/quran/quran-manifest.json",
+				"$(SRCROOT)/quran/quran-ar.sqlite",
+				"$(SRCROOT)/quran/quran-en.sqlite",
+			);
+			name = "Copy bundled Qurʾān database";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/quran-ar.sqlite",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/quran-en.sqlite",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "exec \"${SRCROOT}/scripts/bundle-quran\"\n";
+		};
+		AA0000000000000000000005 /* Copy mushaf font pack */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"$(SRCROOT)/MushafFontPackInputs.xcfilelist",
+			);
+			inputPaths = (
+				"$(SRCROOT)/scripts/bundle-fonts",
+			);
+			name = "Copy mushaf font pack";
+			outputFileListPaths = (
+				"$(SRCROOT)/MushafFontPack.xcfilelist",
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "exec \"${SRCROOT}/scripts/bundle-fonts\"\n";
+		};
+		AA0000000000000000000006 /* Check the corpus */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/scripts/check-corpus",
+				"$(SRCROOT)/scripts/corpus-pin.json",
+				"$(SRCROOT)/Wird/Resources/Corpus/corpus-en.sqlite",
+			);
+			name = "Check the corpus";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "exec \"${SRCROOT}/scripts/check-corpus\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		D9FCB9CE2FE0C9730052BE28 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D9FCB9DF2FE0C9750052BE28 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D9FCB9E92FE0C9760052BE28 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DD608E9474A323CD18AE836D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		C1F2BFF9AC2B42E973EF8CC3 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = WirdNotification;
+			target = C94F630981BBF43A6B25E122 /* WirdNotification */;
+			targetProxy = C4F5CFF7F64C27BA6BC7C157 /* PBXContainerItemProxy */;
+		};
+		D9FCB9E52FE0C9750052BE28 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D9FCB9D12FE0C9730052BE28 /* Wird */;
+			targetProxy = D9FCB9E42FE0C9750052BE28 /* PBXContainerItemProxy */;
+		};
+		D9FCB9EF2FE0C9760052BE28 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D9FCB9D12FE0C9730052BE28 /* Wird */;
+			targetProxy = D9FCB9EE2FE0C9760052BE28 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0BD7EA851CD47F6ECA77DCA2 /* TestFlight */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = 8851142DA56FD885CE668A16 /* Config */;
+			baseConfigurationReferenceRelativePath = WirdUITests.xcconfig;
+			buildSettings = {
+			};
+			name = TestFlight;
+		};
+		1F5B260188498CF2EF6274B4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = 8851142DA56FD885CE668A16 /* Config */;
+			baseConfigurationReferenceRelativePath = WirdNotification.xcconfig;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		25628D35ADB944F664AF60A7 /* TestFlight */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = 8851142DA56FD885CE668A16 /* Config */;
+			baseConfigurationReferenceRelativePath = WirdTests.xcconfig;
+			buildSettings = {
+			};
+			name = TestFlight;
+		};
+		3E166AE9D860D53C7F1171E8 /* TestFlight */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = 8851142DA56FD885CE668A16 /* Config */;
+			baseConfigurationReferenceRelativePath = WirdNotification.xcconfig;
+			buildSettings = {
+			};
+			name = TestFlight;
+		};
+		44DB93B93ECE1CC225F3FC39 /* TestFlight */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = 8851142DA56FD885CE668A16 /* Config */;
+			baseConfigurationReferenceRelativePath = Wird.xcconfig;
+			buildSettings = {
+			};
+			name = TestFlight;
+		};
+		A56EB18BF8CEC1B5E1803398 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = 8851142DA56FD885CE668A16 /* Config */;
+			baseConfigurationReferenceRelativePath = WirdNotification.xcconfig;
+			buildSettings = {
+			};
+			name = Release;
+		};
+		D9FCB9F72FE0C9760052BE28 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = 8851142DA56FD885CE668A16 /* Config */;
+			baseConfigurationReferenceRelativePath = Wird.xcconfig;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		D9FCB9F82FE0C9760052BE28 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = 8851142DA56FD885CE668A16 /* Config */;
+			baseConfigurationReferenceRelativePath = Wird.xcconfig;
+			buildSettings = {
+			};
+			name = Release;
+		};
+		D9FCB9F92FE0C9760052BE28 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = 8851142DA56FD885CE668A16 /* Config */;
+			baseConfigurationReferenceRelativePath = Debug.xcconfig;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		D9FCB9FA2FE0C9760052BE28 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = 8851142DA56FD885CE668A16 /* Config */;
+			baseConfigurationReferenceRelativePath = Release.xcconfig;
+			buildSettings = {
+			};
+			name = Release;
+		};
+		D9FCB9FC2FE0C9760052BE28 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = 8851142DA56FD885CE668A16 /* Config */;
+			baseConfigurationReferenceRelativePath = WirdTests.xcconfig;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		D9FCB9FD2FE0C9760052BE28 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = 8851142DA56FD885CE668A16 /* Config */;
+			baseConfigurationReferenceRelativePath = WirdTests.xcconfig;
+			buildSettings = {
+			};
+			name = Release;
+		};
+		D9FCB9FF2FE0C9760052BE28 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = 8851142DA56FD885CE668A16 /* Config */;
+			baseConfigurationReferenceRelativePath = WirdUITests.xcconfig;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		D9FCBA002FE0C9760052BE28 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = 8851142DA56FD885CE668A16 /* Config */;
+			baseConfigurationReferenceRelativePath = WirdUITests.xcconfig;
+			buildSettings = {
+			};
+			name = Release;
+		};
+		EBFE31DA81242FEB388067B3 /* TestFlight */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = 8851142DA56FD885CE668A16 /* Config */;
+			baseConfigurationReferenceRelativePath = TestFlight.xcconfig;
+			buildSettings = {
+			};
+			name = TestFlight;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		C1033096FBDD1B772D495736 /* Build configuration list for PBXNativeTarget "WirdNotification" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A56EB18BF8CEC1B5E1803398 /* Release */,
+				3E166AE9D860D53C7F1171E8 /* TestFlight */,
+				1F5B260188498CF2EF6274B4 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D9FCB9CD2FE0C9730052BE28 /* Build configuration list for PBXProject "Wird" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D9FCB9F92FE0C9760052BE28 /* Debug */,
+				D9FCB9FA2FE0C9760052BE28 /* Release */,
+				EBFE31DA81242FEB388067B3 /* TestFlight */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D9FCB9F62FE0C9760052BE28 /* Build configuration list for PBXNativeTarget "Wird" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D9FCB9F72FE0C9760052BE28 /* Debug */,
+				D9FCB9F82FE0C9760052BE28 /* Release */,
+				44DB93B93ECE1CC225F3FC39 /* TestFlight */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D9FCB9FB2FE0C9760052BE28 /* Build configuration list for PBXNativeTarget "WirdTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D9FCB9FC2FE0C9760052BE28 /* Debug */,
+				D9FCB9FD2FE0C9760052BE28 /* Release */,
+				25628D35ADB944F664AF60A7 /* TestFlight */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D9FCB9FE2FE0C9760052BE28 /* Build configuration list for PBXNativeTarget "WirdUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D9FCB9FF2FE0C9760052BE28 /* Debug */,
+				D9FCBA002FE0C9760052BE28 /* Release */,
+				0BD7EA851CD47F6ECA77DCA2 /* TestFlight */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		BB0000000000000000000001 /* XCLocalSwiftPackageReference "WirdKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = WirdKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		BB0000000000000000000002 /* WirdDomain */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = WirdDomain;
+		};
+		BB0000000000000000000003 /* WirdData */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = WirdData;
+		};
+		BB0000000000000000000006 /* WirdStore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = WirdStore;
+		};
+		BB0000000000000000000008 /* WirdUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = WirdUI;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = D9FCB9CA2FE0C9730052BE28 /* Project object */;
+}

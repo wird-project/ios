@@ -1,0 +1,9 @@
+CODE_SIGN_ENTITLEMENTS = WirdNotification/WirdNotification.entitlements
+INFOPLIST_FILE = WirdNotification/Info.plist
+INFOPLIST_KEY_CFBundleDisplayName = Wird
+LD_RUNPATH_SEARCH_PATHS = $(inherited) @executable_path/Frameworks @executable_path/../../Frameworks
+OTHER_LDFLAGS = $(inherited) -framework UserNotificationsUI
+PRODUCT_BUNDLE_IDENTIFIER = $(WIRD_BUNDLE_ID).notification
+SKIP_INSTALL = YES
+SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor
+SWIFT_EMIT_LOC_STRINGS = YES

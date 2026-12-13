@@ -1,0 +1,16 @@
+#!/bin/sh
+# The app's build phase «Check the corpus»: stops a build whose corpus is missing or is not the release that
+# corpus-pin.json names. Xcode gives the variables, and copies the file itself, as it stands in Resources.
+set -eu
+
+corpus="${SRCROOT}/Wird/Resources/Corpus/corpus-en.sqlite"
+if [ ! -f "${corpus}" ]; then
+  echo "error: there are no adhkār at ${corpus}. Run bun scripts/corpus.ts." >&2
+  exit 1
+fi
+
+pinned=$(/usr/bin/plutil -extract sha256 raw -o - "${SRCROOT}/scripts/corpus-pin.json")
+if [ "$(/usr/bin/shasum -a 256 < "${corpus}" | cut -d ' ' -f 1)" != "${pinned}" ]; then
+  echo "error: ${corpus} is not the release scripts/corpus-pin.json names. Run bun scripts/corpus.ts." >&2
+  exit 1
+fi

@@ -1,0 +1,52 @@
+# macOS
+.DS_Store
+
+# Claude Code: the shared config is tracked, per-user overrides are not
+CLAUDE.local.md
+.claude/settings.local.json
+.claude/*.local.json
+.claude/.session*
+
+# SourceKit-LSP's build-server binding: machine-local absolute paths, regenerated with
+# `xcode-build-server config -project Wird.xcodeproj -scheme Wird` run from this directory.
+buildServer.json
+
+# A contributor's own team and bundle identifier (README.md)
+Config/Local.xcconfig
+
+# Xcode: per-user state
+xcuserdata/
+*.xcuserstate
+*.xcuserdatad/
+
+# Xcode: build output
+build/
+DerivedData/
+
+# Xcode: misc
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Swift Package Manager. Package.resolved is deliberately not ignored: it is the only record of which
+# revision of each dependency the tests passed against.
+.build/
+Packages/
+Package.pins
+.swiftpm/
+
+# XcodeBuildMCP: local workspace cache (logs, result bundles, DerivedData mirror)
+.xcodebuildmcp/*
+!.xcodebuildmcp/config.yaml
+
+# The muṣḥaf font pack, downloaded and checked by `bun scripts/fonts.ts`
+/fonts/
+# The adhkār, hadith and Programs, a corpus release downloaded and checked by `bun scripts/corpus.ts`
+/Wird/Resources/Corpus/
+# The Qurʾān for builds from Xcode (README.md), never committed
+/quran/
+
+# Project planning:
+TODO.md

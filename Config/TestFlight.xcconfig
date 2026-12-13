@@ -1,0 +1,4 @@
+// What testers get: the App Store's build with the debug sheet.
+#include "Release.xcconfig"
+
+SWIFT_ACTIVE_COMPILATION_CONDITIONS = $(inherited) TESTFLIGHT

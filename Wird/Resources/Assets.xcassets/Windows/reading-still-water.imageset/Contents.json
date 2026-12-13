@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "reading-still-water.png",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

@@ -1,0 +1,14 @@
+# SwiftLint's defaults, at the version mise.toml pins, over all Swift code. `scripts/check` runs it.
+
+excluded:
+  - "**/.build"
+  - build
+
+# SwiftFormat decides these: the comma after the last value of a multiline literal, and where a brace stands after
+# a statement or signature of several lines.
+disabled_rules:
+  - trailing_comma
+opening_brace:
+  ignore_multiline_function_signatures: true
+  ignore_multiline_statement_conditions: true
+  ignore_multiline_type_headers: true

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "env": {
+    "MCP_TOOL_TIMEOUT": "900000",
+    "CLAUDE_CODE_MCP_TOOL_IDLE_TIMEOUT": "2700000"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(swiftformat:*)",
+      "Bash(swiftlint:*)",
+      "Bash(plutil:*)"
+    ],
+    "deny": [
+      "Edit(**/*.sqlite)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/swiftformat-on-edit.py\""
+          }
+        ]
+      }
+    ]
+  },
+  "enabledPlugins": {
+    "swiftui-skills@swift-ios-skills": true,
+    "ios-engineering-skills@swift-ios-skills": true,
+    "swift-core-skills@swift-ios-skills": true,
+    "ponytail@ponytail": true
+  },
+  "extraKnownMarketplaces": {
+    "swift-ios-skills": {
+      "source": {
+        "source": "github",
+        "repo": "dpearson2699/swift-ios-skills"
+      }
+    },
+    "ponytail": {
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      }
+    }
+  }
+}

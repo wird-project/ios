@@ -1,0 +1,23 @@
+schemaVersion: 1
+enabledWorkflows:
+  - coverage
+  - device
+  - doctor
+  - simulator
+  - simulator-management
+  - swift-package
+  - ui-automation
+  - utilities
+debug: false
+sentryDisabled: true
+incrementalBuildsEnabled: false
+setupPreferences:
+  platforms:
+    - iOS
+sessionDefaults:
+  projectPath: Wird.xcodeproj
+  scheme: Wird
+  configuration: Debug
+  bundleId: com.gharsallah.wird
+  simulatorName: Wird
+  simulatorPlatform: iOS Simulator

@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "reading-bread-in-the-shade.png",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

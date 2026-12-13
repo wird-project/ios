@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "reading-w-gentle-rain.png",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

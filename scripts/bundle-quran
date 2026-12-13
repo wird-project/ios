@@ -1,0 +1,25 @@
+#!/bin/sh
+# The app's build phase «Copy bundled Qurʾān database»: puts quran/ into a Debug build. Every other build downloads the
+# Qurʾān, as Quran Foundation's terms want. Xcode gives the variables. The phase runs at every build, so that a copy
+# older than 7 days stops one even when no file has changed.
+set -eu
+
+[ "${CONFIGURATION}" = Debug ] || exit 0
+
+src="${SRCROOT}/quran"
+dest="${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}"
+
+if [ ! -e "${src}/quran-manifest.json" ]; then
+  echo "warning: there is no Qurʾān in quran/: the app opens without one, and the tests that read it are skipped. README.md says how to build it."
+  rm -f "${dest}/quran-ar.sqlite" "${dest}/quran-en.sqlite"
+  exit 0
+fi
+
+checked=$(/usr/bin/plutil -extract checked_at raw -o - "${src}/quran-manifest.json" 2>/dev/null || true)
+then=$(date -j -u -f %Y-%m-%dT%H:%M:%S "${checked%%.*}" +%s 2>/dev/null || echo 0)
+if [ $(($(date +%s) - then)) -gt 604800 ]; then
+  echo "error: the Qurʾān in quran/ is older than 7 days, the longest Quran Foundation lets a copy live. README.md says how to build it again." >&2
+  exit 1
+fi
+
+cp -f "${src}/quran-ar.sqlite" "${src}/quran-en.sqlite" "${dest}/"

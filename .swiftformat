@@ -1,0 +1,30 @@
+# SwiftFormat's defaults, at the version mise.toml pins, and what differs from them.
+
+--swift-version 6.2
+--language-mode 6
+--exclude **/.build,build
+
+--max-width 120
+--wrap-arguments before-first
+--wrap-parameters before-first
+--wrap-collections before-first
+--wrap-ternary before-operators
+
+# No header above a file. A `///` on a declaration stays.
+--header strip
+
+# A parameter keeps its name in a signature even where the body does not use it.
+--strip-unused-args closure-only
+
+# A trailing comma in a multiline literal, and none in a call. SwiftLint's own comma rule is off for this.
+--trailing-commas collections-only
+
+# One-line computed properties stay on one line.
+--disable wrapPropertyBodies
+# `try` stays on the call that throws.
+--disable hoistTry
+--disable blankLinesAtStartOfScope
+# `count` is often a number of repetitions here, and `isEmpty` would not compile.
+--disable isEmpty
+# A test's name is a Swift name.
+--disable swiftTestingTestCaseNames

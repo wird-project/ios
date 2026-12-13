@@ -1,0 +1,34 @@
+{
+  "configurations": [
+    {
+      "id": "087B44AE-990C-450F-8F1B-C1B453801A4D",
+      "name": "Configuration 1",
+      "options": {}
+    }
+  ],
+  "defaultOptions": {
+    "defaultTestExecutionTimeAllowance": 300,
+    "language": "en",
+    "preferredScreenCaptureFormat": "screenshots",
+    "region": "US",
+    "testTimeoutsEnabled": true
+  },
+  "testTargets": [
+    {
+      "target": {
+        "containerPath": "container:Wird.xcodeproj",
+        "identifier": "D9FCB9E22FE0C9750052BE28",
+        "name": "WirdTests"
+      }
+    },
+    {
+      "parallelizable": false,
+      "target": {
+        "containerPath": "container:Wird.xcodeproj",
+        "identifier": "D9FCB9EC2FE0C9760052BE28",
+        "name": "WirdUITests"
+      }
+    }
+  ],
+  "version": 1
+}

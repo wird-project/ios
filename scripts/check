@@ -1,0 +1,31 @@
+#!/bin/sh
+# Checks the format, the lint and that no secret is kept, with the tools mise.toml pins. Run from anywhere:
+# `scripts/check`.
+set -eu
+cd "$(dirname "$0")/.."
+
+if ! command -v mise >/dev/null; then
+  echo "check: mise is missing. Install it (https://mise.jdx.dev), then run this again." >&2
+  exit 1
+fi
+mise install --quiet
+
+failed=0
+fail() {
+  echo "check: $1" >&2
+  failed=1
+}
+
+mise exec -- swiftformat --lint --quiet . || fail "the format differs. Run: mise exec -- swiftformat ."
+
+mise exec -- bun test --silent scripts >/dev/null 2>&1 || fail "the scripts' tests fail. Run: mise exec -- bun test scripts"
+# On Linux only the static build runs without a Swift toolchain. It leaves out `statement_position`, which SwiftFormat
+# settles too.
+[ "$(uname)" = Linux ] && swiftlint=swiftlint-static || swiftlint=swiftlint
+mise exec -- "$swiftlint" lint --quiet --strict || fail "SwiftLint has warnings, above."
+
+for where in "" --pre-commit --staged; do
+  mise exec -- gitleaks git $where --redact --no-banner --log-level warn || fail "gitleaks found a secret, above."
+done
+
+exit $failed

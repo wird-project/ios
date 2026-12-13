@@ -1,0 +1,28 @@
+#!/bin/sh
+# The app's build phase «Copy mushaf font pack»: puts fonts/ into the app. Xcode gives the variables.
+# MushafFontPack.xcfilelist is the list of what ships, made absolute by Xcode. The sandbox lets a phase write only to
+# those paths, so no font that the project has not declared gets in, and none that it has declared is left out.
+set -eu
+
+src="${SRCROOT}/fonts"
+if [ ! -d "${src}" ]; then
+  echo "error: there are no muṣḥaf fonts at ${src}. Run bun scripts/fonts.ts." >&2
+  exit 1
+fi
+
+copied=0
+while IFS= read -r out; do
+  [ -n "${out}" ] || continue
+  name=$(basename "${out}")
+  if [ ! -f "${src}/${name}" ]; then
+    echo "error: ${name} is missing from ${src}. Run bun scripts/fonts.ts." >&2
+    exit 1
+  fi
+  cp -f "${src}/${name}" "${out}"
+  copied=$((copied + 1))
+done < "${SCRIPT_OUTPUT_FILE_LIST_0}"
+
+if [ "${copied}" -eq 0 ]; then
+  echo "error: no font was copied. MushafFontPack.xcfilelist declares none." >&2
+  exit 1
+fi
