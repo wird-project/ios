@@ -22,6 +22,21 @@ struct SearchOrderTests {
         #expect(found.ayat.map(\.id) == found.ayat.map(\.id).sorted(), "the āyāt left the muṣḥaf's order")
     }
 
+    @Test func theLibraryShowsTheNotesAfterTheProgramsAndLeavesTheQuranToItsTab() async {
+        let found = await find("mercy", leavingTheQuran: true)
+        #expect(found.kinds(in: .library) == [.programs, .notes, .adhkar])
+        #expect(found.count(of: .quran) == 0)
+
+        let kursi = await find("2:255")
+        #expect(!kursi.programs.isEmpty, "the Programs that hold Āyat al-Kursī")
+        #expect(await find("2:255", leavingTheQuran: true).programs.map(\.id) == kursi.programs.map(\.id))
+        #expect(await find("2:300", leavingTheQuran: true).missing == nil, "an āyah a sūrah lacks is the Qurʾān tab's")
+
+        #expect(await find("elephant", leavingTheQuran: true).isEmpty, "a word the Qurʾān alone says")
+        #expect(await find("elephamt").nearest?.lowercased() == "elephant")
+        #expect(await find("elephamt", leavingTheQuran: true).nearest == nil, "no word it won't find")
+    }
+
     @Test func aCollectionOfTheReadersOwnIsFoundByItsNameAndLeadsThePrograms() async {
         let found = await find("evening")
 
@@ -122,12 +137,12 @@ struct SearchOrderTests {
         #expect(found.shown(of: .programs, in: .programs) == .max)
     }
 
-    private func find(_ typed: String) async -> SearchFound {
+    private func find(_ typed: String, leavingTheQuran: Bool = false) async -> SearchFound {
         let app = AppModels.bundledPreview(language: .english)
         let sources = await SearchSources(
             texts: app.search.prepare(), parts: app.corpus.parts, collections: [evening],
             programs: app.stores.library.programs,
-            notes: [NoteText(id: UUID(), title: "", body: "Another"), mine]
+            notes: [NoteText(id: UUID(), title: "", body: "Another"), mine], leavesTheQuran: leavingTheQuran
         )
         return await sources.found(typed)
     }

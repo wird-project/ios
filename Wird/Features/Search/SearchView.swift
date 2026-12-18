@@ -1,4 +1,3 @@
-import os
 import SwiftUI
 import WirdDomain
 import WirdStore
@@ -65,19 +64,11 @@ struct SearchView: View {
     }
 
     @ViewBuilder private func screen(_ opened: Opened) -> some View {
+        let page = FoundPage(opened: opened, found: found ?? SearchFound(), open: open)
         switch opened {
-        case let .program(id): ProgramView(id: id).onAppear { recent.keep(search) }
-        case let .collection(id): CollectionView(id: id).onAppear { recent.keep(search) }
-        case let .dhikr(id): dhikr(id)
-        case let .note(id): NoteScreen(note: id)
-        case let .all(kind): AllFound(kind: kind, found: found ?? SearchFound(), open: open)
-        case .ayah: EmptyView()
+        case .program, .collection: page.onAppear { recent.keep(search) }
+        default: page
         }
-    }
-
-    private func dhikr(_ id: Int) -> some View {
-        let practice = Practice(adding: .dhikr(dhikrID: id))
-        return TextPage(practice: practice, words: corpus.words(of: practice, notes: notes), found: found?.typed ?? "")
     }
 
     /// A text opened is worth finding again; a kind shown whole is still the same search.
@@ -101,18 +92,9 @@ struct SearchView: View {
             found = nil
             return
         }
-        try? await Task.sleep(for: SearchIndex.typingPause)
-        guard !Task.isCancelled else { return }
-        let interval = OSSignposter.search.beginInterval("Find", "\(typed.count) letters")
-        defer { OSSignposter.search.endInterval("Find", interval) }
-        let sources = await SearchSources(
-            texts: index.prepare(), parts: corpus.parts,
-            collections: library.ownCollections,
-            programs: library.ownCollections.flatMap { library.ownPrograms(in: $0.id) } + library.shippedPrograms,
-            notes: notes.all
-        )
-        let found = await sources.found(typed)
-        guard !Task.isCancelled else { return }
+        guard let found = await SearchSources.found(
+            typed, index: index, corpus: corpus, library: library, notes: notes
+        ) else { return }
         if self.found?.typed != typed {
             scope = .all
         }

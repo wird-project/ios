@@ -1309,6 +1309,17 @@
         }
       }
     },
+    "Search Library": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البحث في المكتبة"
+          }
+        }
+      }
+    },
     "Searched adhkar, the Qur’an and your Notes. Check the spelling, or try another word. You can also write your own words as a Note.": {
       "extractionState": "manual",
       "localizations": {

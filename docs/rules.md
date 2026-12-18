@@ -106,7 +106,8 @@ A date with «owner» is a decision of the owner's. Both lists keep their number
     unrestricted (_muṭlaq_) dhikr, and to a Note (owner, 2026-09-06). This is the owner's reading, and a later scholar
     may correct it.
 15. **The Qurʾān leads** (Rule 10; owner, 2026-08-23): in every list where a text is picked or found, the order is
-    Qurʾān, Adhkār, Notes (owner, 2026-09-06 and 2026-12-03).
+    Qurʾān, Adhkār, Notes (owner, 2026-09-06 and 2026-12-03). The Library's search, which leaves the Qurʾān to its
+    tab, shows the Notes right after the Programs and before the Adhkār (owner, 2026-12-18, knowing this rule).
 
 Tests guard Rule 3 (corpus's build, `WirdTests/LocalizationTests.swift`) and a few lines of the others
 (`WirdTests/SourceInvariantTests.swift`); the rest is honour-system. If a change would alter _how someone worships_,

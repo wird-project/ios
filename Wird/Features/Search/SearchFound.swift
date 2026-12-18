@@ -4,7 +4,8 @@ import WirdDomain
 /// What a search found, kind by kind, and the order the kinds stand in.
 nonisolated struct SearchFound: Sendable {
     enum Kind: Hashable { case programs, quran, adhkar, notes }
-    enum Scope: Hashable { case all, programs, texts }
+    /// What the Search tab's switch shows, or the Library's own search, which leaves the Qurʾān to its tab.
+    enum Scope: Hashable { case all, programs, texts, library }
 
     var typed = ""
     /// The reader's own, which stand with the Programs and before them.
@@ -21,17 +22,19 @@ nonisolated struct SearchFound: Sendable {
     var nearest: String?
 
     var inPrograms: [ProgramFind] { collections.map(ProgramFind.collection) + programs.map(ProgramFind.program) }
+
     var quran: [QuranFind] { places + ayat.map(QuranFind.hit) }
     var isEmpty: Bool { kinds(in: .all).isEmpty }
 
     /// The kinds that found something, in the order they stand. Among the texts the Qurʾān leads, then the adhkār, then
-    /// the Notes, and it comes before the Programs too where it was named (docs/rules.md, Rule 10 and the never-list,
-    /// 15).
+    /// the Notes, and it comes before the Programs too where it was named; the Library puts the Notes right after the
+    /// Programs (docs/rules.md, Rule 10 and the never-list, 15).
     func kinds(in scope: Scope) -> [Kind] {
         let order: [Kind] = switch scope {
         case .all: places.isEmpty ? [.programs, .quran, .adhkar, .notes] : [.quran, .programs, .adhkar, .notes]
         case .programs: [.programs]
         case .texts: [.quran, .adhkar, .notes]
+        case .library: [.programs, .notes, .adhkar]
         }
         return order.filter { count(of: $0) > 0 }
     }

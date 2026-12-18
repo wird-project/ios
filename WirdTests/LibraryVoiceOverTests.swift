@@ -89,6 +89,13 @@ extension OnScreen {
             }
         }
 
+        @Test func theLibrarysFieldIsNamedAndNoStopIsWithoutAName() async throws {
+            try await Screen.show(LibraryView(), in: .bundledPreview(language: .english)) { screen in
+                try await screen.stop { $0 is UITextInput && $0.accessibilityLabel == "Search Library" }
+                #expect(!screen.said.contains("none"))
+            }
+        }
+
         @Test func theSearchPageHasNoStopWithoutAName() async throws {
             try await Screen.show(SearchView(), in: .bundledPreview(language: .english)) { screen in
                 try await screen.stop("Programs and texts")

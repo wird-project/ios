@@ -3,35 +3,81 @@ import WirdDomain
 import WirdStore
 import WirdUI
 
-/// The Library's first page: the reader's own Collections and Notes as two places, then the app's Collections.
+/// The Library's first page: the reader's own Collections and Notes as two places, then the app's Collections. Once
+/// something is typed in its field, what the Library holds that says it takes the page's place.
 struct LibraryView: View {
     @Environment(LibraryStore.self) private var library
     @Environment(NoteStore.self) private var notes
+    @Environment(Corpus.self) private var corpus
+    @Environment(SearchIndex.self) private var index
     @Environment(\.dynamicTypeSize) private var textSize
+    @Environment(\.locale) private var locale
 
-    @State private var path: [LibraryPlace] = []
+    @State private var path = NavigationPath()
+    @State private var typed = ""
+    /// What the field last found, kept while a result is open; none once the field is empty.
+    @State private var found: SearchFound?
 
     var body: some View {
         NavigationStack(path: $path) {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 0) {
-                    places
-                    if !library.shippedCollections.isEmpty {
-                        Text("Wird Collections")
-                            .font(.title2.bold())
-                            .accessibilityAddTraits(.isHeader)
-                            .padding(EdgeInsets(top: 28, leading: 16, bottom: 2, trailing: 16))
-                        Text("Programs from the books, ready to read")
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                            .padding(EdgeInsets(top: 0, leading: 16, bottom: 4, trailing: 16))
-                        ForEach(library.shippedCollections) { LibraryRow(shipped: $0) }
+            Group {
+                if let found {
+                    List {
+                        SearchResults(
+                            found: found, scope: .constant(.library), open: { path.append($0) },
+                            suggest: { typed = $0 }
+                        )
                     }
+                    .listStyle(.plain)
+                } else {
+                    shelf
                 }
-                .padding(.bottom, 24)
             }
+            .scrollEdgeEffectStyle(.soft, for: .top)
             .navigationTitle("Library")
+            .searchable(
+                text: $typed, placement: .navigationBarDrawer(displayMode: .automatic),
+                prompt: textSize.isAccessibilitySize ? Text("Search") : Text("Search Library")
+            )
             .libraryPages { path.append($0) }
+            .navigationDestination(for: SearchView.Opened.self) { opened in
+                FoundPage(opened: opened, found: found ?? SearchFound()) { path.append($0) }
+            }
+        }
+        .saysFound(found?.said(in: .library, locale: locale) ?? "", typed: found?.typed ?? "")
+        .task(id: "\(typed)\u{0}\(path.isEmpty)") { await find(typed.trimmingCharacters(in: .whitespaces)) }
+    }
+
+    private var shelf: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 0) {
+                places
+                if !library.shippedCollections.isEmpty {
+                    Text("Wird Collections")
+                        .font(.title2.bold())
+                        .accessibilityAddTraits(.isHeader)
+                        .padding(EdgeInsets(top: 28, leading: 16, bottom: 2, trailing: 16))
+                    Text("Programs from the books, ready to read")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .padding(EdgeInsets(top: 0, leading: 16, bottom: 4, trailing: 16))
+                    ForEach(library.shippedCollections) { LibraryRow(shipped: $0) }
+                }
+            }
+            .padding(.bottom, 24)
+            .background(LargeTitleUnfolding())
+        }
+    }
+
+    private func find(_ typed: String) async {
+        guard !typed.isEmpty else {
+            found = nil
+            return
+        }
+        if let found = await SearchSources.found(
+            typed, index: index, corpus: corpus, library: library, notes: notes, leavingTheQuran: true
+        ) {
+            self.found = found
         }
     }
 

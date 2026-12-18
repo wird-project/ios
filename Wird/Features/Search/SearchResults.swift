@@ -59,7 +59,7 @@ struct SearchResults: View {
             Spacer(minLength: 0)
             if count > found.shown(of: kind, in: scope) {
                 Button("All \(Numerals.string(count, in: locale))") {
-                    if kind == .programs {
+                    if kind == .programs, scope == .all {
                         scope = .programs
                     } else {
                         open(.all(kind))
@@ -82,11 +82,13 @@ struct AllFound: View {
 
     var body: some View {
         List {
-            count
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-                .listRowInsets(EdgeInsets(top: 0, leading: 16, bottom: 6, trailing: 16))
-                .listRowSeparator(.hidden)
+            if let count {
+                count
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .listRowInsets(EdgeInsets(top: 0, leading: 16, bottom: 6, trailing: 16))
+                    .listRowSeparator(.hidden)
+            }
             FoundOfKind(kind: kind, found: found, most: .max, open: open)
         }
         .listStyle(.plain)
@@ -95,9 +97,10 @@ struct AllFound: View {
         .navigationBarTitleDisplayMode(.large)
     }
 
-    private var count: Text {
+    /// How many texts said what was typed; the Programs have no such line.
+    private var count: Text? {
         switch kind {
-        case .programs: Text(verbatim: "")
+        case .programs: nil
         case .quran: Text("\(found.ayat.count) āyāt say “\(found.typed)”")
         case .adhkar: Text("\(found.adhkar.count) adhkar say “\(found.typed)”")
         case .notes: Text("notes \(found.notes.count)")

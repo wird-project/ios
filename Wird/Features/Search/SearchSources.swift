@@ -1,5 +1,7 @@
 import Foundation
+import os
 import WirdDomain
+import WirdStore
 
 /// Everything the app's search looks through, as it stands when the reader pauses.
 nonisolated struct SearchSources: Sendable {
@@ -10,6 +12,9 @@ nonisolated struct SearchSources: Sendable {
     /// The reader's own Programs, then the shipped ones.
     let programs: [Program]
     let notes: [NoteText]
+    /// The Library's search: the Programs that hold what the Qurʾān gave are found, the Qurʾān's own finds are its
+    /// tab's.
+    var leavesTheQuran = false
 
     /// `find`, away from the screen.
     @concurrent func found(_ typed: String) async -> SearchFound {
@@ -46,6 +51,9 @@ nonisolated struct SearchSources: Sendable {
         }
         found.collections = collections.filter { query.isIn(SearchText.wordsKey($0.name)) }
         found.programs = programs.filter { !$0.practices.isEmpty && ($0.isNamed(query) || $0.holds(finds)) }
+        if leavesTheQuran {
+            (found.places, found.ayat, found.missing) = ([], [], nil)
+        }
         if found.isEmpty, query.isWord {
             found.nearest = nearest(typed)
         }
@@ -68,13 +76,37 @@ nonisolated struct SearchSources: Sendable {
     /// A word of the texts or the names one letter off what was typed, as they write it.
     private func nearest(_ typed: String) -> String? {
         let (quran, adhkar) = (texts.quran, texts.adhkar)
+        let (ayat, surahs) = leavesTheQuran ? ([], []) : (quran.ayat, quran.surahs)
         let names = programs.flatMap { [$0.name, $0.arabicName].compactMap(\.self) } + collections.map(\.name)
-            + quran.surahs.flatMap { [$0.surah.nameSimple, $0.surah.arabicName] }
-        let keys = quran.keys.english + quran.keys.arabic + adhkar.map(\.key) + names.map(SearchText.wordsKey)
+            + surahs.flatMap { [$0.surah.nameSimple, $0.surah.arabicName] }
+        let ayahKeys = leavesTheQuran ? [] : quran.keys.english + quran.keys.arabic
+        let keys = ayahKeys + adhkar.map(\.key) + names.map(SearchText.wordsKey)
         return SearchText.nearest(typed, in: keys).flatMap { word in
-            let written = quran.ayat.map { $0.translation ?? "" } + quran.ayat.map(\.arabic)
-                + adhkar.map(\.words) + names
+            let written = ayat.map { $0.translation ?? "" } + ayat.map(\.arabic) + adhkar.map(\.words) + names
             return SearchText.written(word, in: zip(keys, written).lazy.filter { $0.0.contains(word) }.map(\.1))
         }
+    }
+}
+
+@MainActor
+extension SearchSources {
+    /// What was typed, searched once the reader pauses and away from the screen; nil where the reader typed on
+    /// meanwhile.
+    static func found(
+        _ typed: String, index: SearchIndex, corpus: Corpus, library: LibraryStore, notes: NoteStore,
+        leavingTheQuran: Bool = false
+    ) async -> SearchFound? {
+        try? await Task.sleep(for: SearchIndex.typingPause)
+        guard !Task.isCancelled else { return nil }
+        let interval = OSSignposter.search.beginInterval("Find", "\(typed.count) letters")
+        defer { OSSignposter.search.endInterval("Find", interval) }
+        let sources = await SearchSources(
+            texts: index.prepare(), parts: corpus.parts,
+            collections: library.ownCollections,
+            programs: library.ownCollections.flatMap { library.ownPrograms(in: $0.id) } + library.shippedPrograms,
+            notes: notes.all, leavesTheQuran: leavingTheQuran
+        )
+        let found = await sources.found(typed)
+        return Task.isCancelled ? nil : found
     }
 }
