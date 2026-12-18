@@ -58,7 +58,7 @@ struct QuranView: View {
                 PageBar(settings: { isShowingSettings = true }, history: { path.append(HistoryRoute()) })
             }
             .searchable(
-                text: $typed, placement: .navigationBarDrawer(displayMode: .always),
+                text: $typed, placement: .navigationBarDrawer(displayMode: .automatic),
                 prompt: Text("Sūrah, juzʾ, ḥizb, page or word")
             )
             .libraryPages { path.append($0) }

@@ -528,9 +528,10 @@ first and on the view chosen last after that. The Qurʾān read freely opens on 
 - **Bookmarks** is one row of tiles 250 by 58 (330 at accessibility sizes, without the sign): Continue Reading first,
   the newest free place only, then the āyāt kept. «All» stands on the heading when there is a bookmark.
 - **The Qurʾān tab's search field** is Apple's, in the bar's drawer under the large title, which stands as high as
-  Library's (owner). iOS lays that title out folded on a tab's first page, and again once the text size changes, until
-  it is pulled down, so the page pulls itself then (`LargeTitleUnfolding`). Touched, iOS takes the field to the top with its close
-  button, and the page stays as it is until something is typed; the results then take its place (owner).
+  Library's (owner). It hides as the page scrolls and is back at its top (`.automatic`, owner). iOS lays that title out
+  folded on a tab's first page, and again once the text size changes, until it is pulled down, so the page pulls itself
+  then (`LargeTitleUnfolding`). Touched, iOS takes the field to the top with its close button, and the page stays as it
+  is until something is typed; the results then take its place (owner).
 - **A folding juzʾ.** One arrow turns in place, the box opens under its heading, and what is below moves with it as one,
   with the one spring.
 - **The lines of a page** are 1.777 of the text's size apart, as the King Fahd Complex prints them, and a sūrah's banner
