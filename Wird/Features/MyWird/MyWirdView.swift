@@ -88,12 +88,7 @@ struct MyWirdView: View {
             ToolbarSpacer(.fixed, placement: .topBarLeading)
         }
         UndoRemoval(myWird: myWird, placement: .topBarLeading)
-        ToolbarItem(placement: .topBarTrailing) {
-            Button("Settings", systemImage: "gearshape") { sheet = .settings }
-        }
-        ToolbarItem(placement: .topBarTrailing) {
-            Button("History", systemImage: "clock") { path.append(Place.history) }
-        }
+        PageBar(settings: { sheet = .settings }, history: { path.append(Place.history) })
     }
 
     @ViewBuilder private func screen(_ place: Place) -> some View {

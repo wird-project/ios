@@ -7,16 +7,6 @@ extension QuranPlaceStore {
         recentPlaces.first { corpus.place(of: $0.ayahID)?.page == page }
     }
 
-    /// Two readings left on one page are one place, unless the reader marked an āyah there.
-    func dropTwins(of kept: RecentPlace, in corpus: Corpus) {
-        let page = corpus.place(of: kept.ayahID)?.page
-        for place in recentPlaces
-            where place.id != kept.id && !place.isMarked && corpus.place(of: place.ayahID)?.page == page
-        {
-            removePlace(place.id)
-        }
-    }
-
     /// Keeps a bookmark on an āyah, or takes away every one it has.
     func bookmark(_ ayahID: Int, _ isKept: Bool) {
         if isKept {

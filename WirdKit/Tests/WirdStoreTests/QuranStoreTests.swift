@@ -50,20 +50,20 @@ struct QuranStoreTests {
         #expect(store.places.bookmarks.map(\.position) == [0, 1, 2])
     }
 
-    @Test func elevenPlacesAreKeptAndTheTenthComesBackWithAMarkTakenBack() throws {
+    @Test func theNewestPlaceAloneIsKeptAndRemovingItLeavesNone() throws {
         let store = try freshStore().store
         let start = Date(timeIntervalSince1970: 1_787_100_000)
-        let places = (1 ... 12).map { RecentPlace(ayahID: $0 * 1000 + 1, leftAt: start.addingTimeInterval(Double($0))) }
+        let places = (1 ... 3).map { RecentPlace(ayahID: $0 * 1000 + 1, leftAt: start.addingTimeInterval(Double($0))) }
         places.forEach(store.places.keepPlace)
-        #expect(store.places.recentPlaces.map(\.ayahID) == (2 ... 12).reversed().map { $0 * 1000 + 1 })
+        #expect(store.places.recentPlaces.map(\.ayahID) == [3001])
 
-        var reading = FreeReading(goingOnFrom: places[4])
-        reading.move(to: 5006, at: start.addingTimeInterval(60))
+        var reading = FreeReading(goingOnFrom: places[2])
+        reading.move(to: 3006, at: start.addingTimeInterval(60))
         try store.places.keepPlace(#require(reading.place))
-        #expect(store.places.recentPlaces.count == 11)
-        #expect(store.places.recentPlaces.first?.ayahID == 5006)
+        #expect(store.places.recentPlaces.map(\.id) == [places[2].id])
+        #expect(store.places.recentPlaces.first?.ayahID == 3006)
 
-        store.places.removePlace(places[4].id)
-        #expect(store.places.recentPlaces.count == 10)
+        store.places.removePlaces()
+        #expect(store.places.recentPlaces.isEmpty)
     }
 }

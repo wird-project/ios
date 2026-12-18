@@ -3651,17 +3651,6 @@
         }
       }
     },
-    "Page %@ · %@": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الصفحة %1$@، %2$@"
-          }
-        }
-      }
-    },
     "Page %@ · Juzʾ %@": {
       "extractionState": "manual",
       "localizations": {

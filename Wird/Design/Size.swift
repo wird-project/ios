@@ -8,4 +8,6 @@ enum Size {
     static let cardPicture: CGFloat = 56
     /// The least height of a wide card, and of a row in a box of its own.
     static let card: CGFloat = 72
+    /// A wide card in a row that slides, narrower than the column so that the next one shows.
+    static let cardInRow: CGFloat = 330
 }

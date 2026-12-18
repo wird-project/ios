@@ -2,7 +2,7 @@ import SwiftUI
 import WirdDomain
 import WirdStore
 
-/// Continue Reading and the Bookmarks, each a shelf of its newest.
+/// Bookmarks: one row, Continue Reading first, then the newest āyāt kept.
 struct QuranShelves: View {
     let open: (MushafPlace, RecentPlace?) -> Void
 
@@ -14,112 +14,105 @@ struct QuranShelves: View {
     private static let most = 10
 
     var body: some View {
-        if !places.recentPlaces.isEmpty {
-            shelf { heading("Continue Reading") } tiles: {
-                ForEach(places.recentPlaces.prefix(Self.most), content: tile)
-            }
-        }
-        if !places.bookmarks.isEmpty {
-            shelf { bookmarksHeading } tiles: {
-                ForEach(places.bookmarks.prefix(Self.most), content: tile)
-            }
-        }
-    }
-
-    private func shelf(
-        @ViewBuilder heading: () -> some View, @ViewBuilder tiles: () -> some View
-    ) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            heading()
-            let row = HStack(alignment: .top, spacing: 10, content: tiles)
-            ViewThatFits(in: .horizontal) {
-                row.padding(.horizontal, 16)
-                ScrollView(.horizontal) {
-                    row.scrollTargetLayout()
+        let recent = places.recentPlaces.first
+        if recent != nil || !places.bookmarks.isEmpty {
+            VStack(alignment: .leading, spacing: 8) {
+                heading
+                let row = HStack(alignment: .top, spacing: 10) {
+                    if let recent {
+                        tile(recent)
+                    }
+                    ForEach(places.bookmarks.prefix(Self.most), content: tile)
                 }
-                .contentMargins(.horizontal, 16, for: .scrollContent)
-                .scrollTargetBehavior(.viewAligned)
-                .scrollIndicators(.hidden)
+                ViewThatFits(in: .horizontal) {
+                    row.padding(.horizontal, 16)
+                    ScrollView(.horizontal) {
+                        row.scrollTargetLayout()
+                    }
+                    .contentMargins(.horizontal, 16, for: .scrollContent)
+                    .scrollTargetBehavior(.viewAligned)
+                    .scrollIndicators(.hidden)
+                }
             }
         }
     }
 
-    private func heading(_ words: LocalizedStringKey) -> some View {
-        Text(words)
-            .font(.title2.bold())
-            .foregroundStyle(Color.primary)
-            .accessibilityAddTraits(.isHeader)
-            .padding(.horizontal, 16)
-    }
-
-    private var bookmarksHeading: some View {
+    private var heading: some View {
         let layout = textSize.isAccessibilitySize
             ? AnyLayout(VStackLayout(alignment: .leading))
             : AnyLayout(HStackLayout(alignment: .firstTextBaseline))
         let all = LocalizedStringKey("All \(Numerals.string(places.bookmarks.count, in: locale))")
         return layout {
-            heading("Bookmarks").frame(maxWidth: .infinity, alignment: .leading)
-            NavigationLink(value: BookmarksView.Route()) {
-                Text(all).font(.body)
+            Text("Bookmarks")
+                .font(.title2.bold())
+                .accessibilityAddTraits(.isHeader)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            if !places.bookmarks.isEmpty {
+                NavigationLink(value: BookmarksView.Route()) {
+                    Text(all).font(.body)
+                }
+                .buttonStyle(.borderless)
+                .accessibilityLabel(Text("\(Text(all)), \(Text("Bookmarks"))"))
             }
-            .buttonStyle(.borderless)
-            .accessibilityLabel(Text("\(Text(all)), \(Text("Bookmarks"))"))
-            .padding(.horizontal, 16)
         }
+        .padding(.horizontal, 16)
     }
 
     @ViewBuilder private func tile(_ recent: RecentPlace) -> some View {
         if let place = corpus.place(of: recent.ayahID) {
-            let surah = place.ayah.surah.name(in: locale)
-            let isJustLeft = recent.leftAt.timeIntervalSinceNow > -60
-            let left = (isJustLeft ? .now : recent.leftAt).formatted(.relative(presentation: .named).locale(locale))
+            let menu = Button("Remove from Continue Reading", systemImage: "minus.circle") {
+                withAnimation { places.removePlaces() }
+            }
             tile(
                 place,
-                name: recent.isMarked ? "\(surah) \(place.ayah.ayahInSurah.written(in: locale))" : surah,
-                detail: Text(dotted: "Page \(place.page.written(in: locale)) · \(left)")
+                title: Text("Continue Reading"),
+                detail: Text(dotted: "\(ayah(of: place)) · Page \(place.page.written(in: locale))")
             ) {
                 open(place, recent)
             }
-            .contextMenu {
-                Button("Remove from Continue Reading", systemImage: "minus.circle") {
-                    withAnimation { places.removePlace(recent.id) }
-                }
-            }
+            .contextMenu { menu }
+            .accessibilityActions { menu }
         }
     }
 
     @ViewBuilder private func tile(_ bookmark: Bookmark) -> some View {
         if let place = corpus.place(of: bookmark.ayahID) {
+            let menu = Button("Remove Bookmark", systemImage: "bookmark.slash") {
+                withAnimation { places.removeBookmark(bookmark.id) }
+            }
             tile(
                 place,
-                name: place.ayah.surah.name(in: locale),
+                title: Text(verbatim: ayah(of: place)),
                 detail: Text(dotted: "Page \(place.page.written(in: locale)) · Juzʾ \(place.juz.written(in: locale))")
             ) {
                 open(place, nil)
             }
-            .contextMenu {
-                Button("Remove Bookmark", systemImage: "bookmark.slash") {
-                    withAnimation { places.removeBookmark(bookmark.id) }
-                }
-            }
+            .contextMenu { menu }
+            .accessibilityActions { menu }
         }
     }
 
-    private func tile(_ place: MushafPlace, name: String, detail: Text, open: @escaping () -> Void) -> some View {
+    /// The sūrah's name and the āyah's number in it: «Al-Baqarah 255».
+    private func ayah(of place: MushafPlace) -> String {
+        "\(place.ayah.surah.name(in: locale)) \(place.ayah.ayahInSurah.written(in: locale))"
+    }
+
+    private func tile(_ place: MushafPlace, title: Text, detail: Text, open: @escaping () -> Void) -> some View {
         Button(action: open) {
-            HStack(spacing: 12) {
+            HStack(spacing: 4) {
                 if !textSize.isAccessibilitySize {
                     SurahSign(surah: place.ayah.surah.id).frame(width: 48)
                 }
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(verbatim: name).font(.headline)
+                VStack(alignment: .leading, spacing: 0) {
+                    title.font(.subheadline.weight(.semibold))
                     detail
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .padding(.horizontal, 12)
+            .padding(.leading, 8)
+            .padding(.trailing, 16)
             .padding(.vertical, 8)
             .frame(width: textSize.isAccessibilitySize ? 330 : 250)
             .frame(minHeight: 58)

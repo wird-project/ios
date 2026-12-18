@@ -519,8 +519,18 @@ first and on the view chosen last after that. The Qurʾān read freely opens on 
 
 - **The Qurʾān tab's list** goes under the bar with the soft edge, as Today's does (owner). iOS takes the hard one there
   by itself, with a line. Contents keeps that one: its rows would show through its switch.
-- **The Qurʾān tab's switch** stands 8 lower on an iPhone whose status bar is short (the SE's 20), so it clears the clock
-  (owner). The bar sizes it at 48 whatever its control size, so only its place can change.
+- **The Qurʾān tab** reads, from the top: the large title, the search field, Your Programs, Bookmarks, then Sūrahs |
+  Juzʾ (Apple's large segmented control, 46 tall, its words at Apple's size: owner) 32 above the list. The switch scrolls with the page and is
+  not held (owner).
+- **Your Programs** is one row that slides: wide cards 330 across (`Size.cardInRow`), 10 apart, so the next one
+  shows, and Add a Qur’an Reading at its end; alone, Add takes the column's width. From the first accessibility size
+  the cards stack at the column's width.
+- **Bookmarks** is one row of tiles 250 by 58 (330 at accessibility sizes, without the sign): Continue Reading first,
+  the newest free place only, then the āyāt kept. «All» stands on the heading when there is a bookmark.
+- **The Qurʾān tab's search field** is Apple's, in the bar's drawer under the large title, which stands as high as
+  Library's (owner). iOS lays that title out folded on a tab's first page, and again once the text size changes, until
+  it is pulled down, so the page pulls itself then (`LargeTitleUnfolding`). Touched, iOS takes the field to the top with its close
+  button, and the page stays as it is until something is typed; the results then take its place (owner).
 - **A folding juzʾ.** One arrow turns in place, the box opens under its heading, and what is below moves with it as one,
   with the one spring.
 - **The lines of a page** are 1.777 of the text's size apart, as the King Fahd Complex prints them, and a sūrah's banner

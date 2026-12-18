@@ -2,7 +2,8 @@ import SwiftUI
 import WirdDomain
 import WirdStore
 
-/// «Your Programs» on the Qur'an tab: each Program that reads the Qur'an, by when it is due, what is read today last.
+/// «Your Programs» on the Qur'an tab: each Program that reads the Qur'an, by when it is due, what is read today last,
+/// in one row that slides and ends with a way to add one.
 struct QuranPrograms: View {
     let open: (MyWirdEntry) -> Void
     /// «Mark as Read» must be asked first from where the reading goes on.
@@ -18,33 +19,54 @@ struct QuranPrograms: View {
     var body: some View {
         TimelineView(.everyMinute) { timeline in
             let cards = openings.quranCards(at: timeline.date)
-            VStack(alignment: .leading, spacing: 10) {
-                if !cards.isEmpty {
-                    Text("Your Programs")
-                        .font(.title2.bold())
-                        .accessibilityAddTraits(.isHeader)
-                }
-                ForEach(cards) { quranCard in
-                    let card = quranCard.card
-                    let menu = QuranCardMenu(entry: card.entry, ask: ask, programPage: programPage, edit: edit)
-                    Button { open(card.entry) } label: {
-                        WideCard(
-                            program: card.program,
-                            detail: .detail(
-                                openings.detail(of: quranCard, in: locale), isLarge: textSize.isAccessibilitySize
-                            ),
-                            share: card.share,
-                            done: Text(verbatim: openings.done(card, in: locale))
-                        )
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Your Programs")
+                    .font(.title2.bold())
+                    .accessibilityAddTraits(.isHeader)
+                    .padding(.horizontal, 16)
+                if cards.isEmpty {
+                    addButton.padding(.horizontal, 16)
+                } else if textSize.isAccessibilitySize {
+                    // The cards' heights differ by a third at the largest text, so a row would leave gaps.
+                    VStack(spacing: 10) {
+                        ForEach(cards, content: card)
+                        addButton
                     }
-                    .buttonStyle(.plain)
-                    .contextMenu { menu }
-                    .accessibilityActions { menu }
+                    .padding(.horizontal, 16)
+                } else {
+                    ScrollView(.horizontal) {
+                        HStack(alignment: .top, spacing: 10) {
+                            ForEach(cards) { card($0).frame(width: Size.cardInRow) }
+                            addButton.frame(width: Size.cardInRow)
+                        }
+                        .scrollTargetLayout()
+                    }
+                    .contentMargins(.horizontal, 16, for: .scrollContent)
+                    .scrollTargetBehavior(.viewAligned)
+                    .scrollIndicators(.hidden)
                 }
-                AddProgramButton(title: "Add a Qur’an Reading", add: add)
             }
-            .padding(.horizontal, 16)
         }
+    }
+
+    private var addButton: some View {
+        AddProgramButton(title: "Add a Qur’an Reading", add: add)
+    }
+
+    private func card(_ quranCard: QuranCard) -> some View {
+        let card = quranCard.card
+        let menu = QuranCardMenu(entry: card.entry, ask: ask, programPage: programPage, edit: edit)
+        return Button { open(card.entry) } label: {
+            WideCard(
+                program: card.program,
+                detail: .detail(openings.detail(of: quranCard, in: locale), isLarge: textSize.isAccessibilitySize),
+                share: card.share,
+                done: Text(verbatim: openings.done(card, in: locale))
+            )
+        }
+        .buttonStyle(.plain)
+        .contextMenu { menu }
+        .accessibilityActions { menu }
     }
 }
 

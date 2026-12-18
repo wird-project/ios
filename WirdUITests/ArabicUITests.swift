@@ -102,12 +102,13 @@ final class ArabicUITests: XCTestCase {
         try needsQuran()
         let app = launched([])
         try app.tabBars.buttons[arabic("Qur’an")].tap()
-        for list in ["Sūrahs", "Juzʾ", "Programs"] {
+        for list in ["Juzʾ", "Sūrahs"] {
             try app.segmentedControls.buttons[arabic(list)].tap()
             try assertIsArabic(app, "\(list) of the Qurʾān")
         }
-        try app.segmentedControls.buttons[arabic("Sūrahs")].tap()
-        app.scrollViews.firstMatch.buttons.element(boundBy: 1).tap()
+        // Under the switch, a juzʾ's heading and then its first sūrah.
+        let switchFoot = app.segmentedControls.firstMatch.frame.maxY
+        app.scrollViews.firstMatch.buttons.allElementsBoundByIndex.filter { $0.frame.minY > switchFoot }[1].tap()
         let more = try button("More", in: app)
         XCTAssertTrue(more.waitForExistence(timeout: 10))
         try assertIsArabic(app, "the muṣḥaf")

@@ -111,12 +111,7 @@ struct QuranReader: View {
             }
         }
         .onChange(of: sittings.revision) { follow() }
-        .onDisappear {
-            keep()
-            if share == nil, let place = reading.free.place {
-                places.dropTwins(of: place, in: corpus)
-            }
-        }
+        .onDisappear(perform: keep)
     }
 
     // MARK: - The view

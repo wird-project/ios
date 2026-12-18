@@ -9,7 +9,9 @@ final class QuranUITests: XCTestCase {
     func testAPageReadOnIsContinuedOnce() {
         let app = launchedAtTheSurahs()
 
-        let continued = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Al-Baqarah, Page 3, '"))
+        let continued = app.buttons.matching(
+            NSPredicate(format: "label BEGINSWITH 'Continue Reading, Al-Baqarah ' AND label ENDSWITH 'Page 3'")
+        )
 
         let surah = openAlBaqarah(in: app)
         XCTAssertTrue(app.staticTexts["Al-Baqarah, Juzʾ 1, Page 2 of 604"].waitForExistence(timeout: 5))
@@ -70,11 +72,11 @@ final class QuranUITests: XCTestCase {
         XCTAssertTrue(here.waitForNonExistence(timeout: 5))
         app.buttons["Close"].firstMatch.tap()
 
-        let tile = { (words: String) in
-            app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", words)).firstMatch
-        }
-        XCTAssertTrue(tile("Al-Baqarah, Page 3, ").waitForExistence(timeout: 5))
-        XCTAssertTrue(tile("Ali 'Imran, Page 51, ").exists)
+        let continued = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Continue Reading, '"))
+        XCTAssertTrue(continued.firstMatch.waitForExistence(timeout: 5))
+        XCTAssertEqual(continued.count, 1, "the newest place alone")
+        XCTAssertTrue(continued.firstMatch.label.hasPrefix("Continue Reading, Ali 'Imran "))
+        XCTAssertTrue(continued.firstMatch.label.hasSuffix(", Page 51"))
     }
 
     @MainActor
@@ -117,7 +119,7 @@ final class QuranUITests: XCTestCase {
         let app = launchedAtTheSurahs()
         let surah = openAlBaqarah(in: app)
         let tile = app.buttons
-            .matching(NSPredicate(format: "label BEGINSWITH 'Al-Baqarah' AND label CONTAINS 'Page 2,'")).firstMatch
+            .matching(NSPredicate(format: "label == 'Continue Reading, Al-Baqarah 1, Page 2'")).firstMatch
         let close = {
             app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.15)).tap()
             XCTAssertTrue(app.buttons["Close"].waitForExistence(timeout: 5))
@@ -172,8 +174,36 @@ final class QuranUITests: XCTestCase {
         XCTAssertFalse(first.exists)
         app.buttons["Close"].firstMatch.tap()
 
-        let tile = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Al-Baqarah, Page '")).firstMatch
-        XCTAssertTrue(tile.waitForExistence(timeout: 5))
+        let tile = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Continue Reading, Al-Baqarah '"))
+        XCTAssertTrue(tile.firstMatch.waitForExistence(timeout: 5))
+    }
+
+    @MainActor
+    func testTheTabIsSearchedInPlaceAndKeepsWhatWasFound() {
+        let app = launchedAtTheSurahs()
+        let field = app.searchFields["Sūrah, juzʾ, ḥizb, page or word"]
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        let settings = app.buttons["Settings"].firstMatch
+        XCTAssertGreaterThan(field.frame.minY - settings.frame.maxY, 40, "the large title stands over the field")
+        field.tap()
+        let close = app.buttons["Close"].firstMatch
+        XCTAssertTrue(close.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Your Programs"].exists, "the page stays until something is typed")
+
+        field.typeText("20")
+        let page = app.buttons["Page 20, Al-Baqarah, Juzʾ 1"]
+        XCTAssertTrue(page.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.segmentedControls.firstMatch.exists)
+        page.tap()
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label ENDSWITH 'Page 20 of 604'")).firstMatch
+            .waitForExistence(timeout: 5))
+        app.buttons["Close"].firstMatch.tap()
+
+        XCTAssertTrue(page.waitForExistence(timeout: 5), "what was found is still there")
+        XCTAssertEqual(field.value as? String, "20")
+        close.tap()
+        XCTAssertTrue(app.staticTexts["Your Programs"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.segmentedControls.buttons["Sūrahs"].isSelected)
     }
 
     @MainActor

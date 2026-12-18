@@ -21,7 +21,7 @@ struct StoreVersionTests {
         #expect(store.notes.sets == Build8.noteSets)
         #expect(store.notes.notes(in: Build8.noteSets[0].id) == Build8.notes)
         #expect(store.places.bookmarks == Build8.bookmarks)
-        #expect(store.places.recentPlaces == Build8.recentPlaces)
+        #expect(store.places.recentPlaces == [Build8.recentPlaces[0]], "the newest place alone")
         #expect(store.library.chosenPictures == Build8.chosenPictures)
         #expect(store.library.photos == Build8.photos)
     }

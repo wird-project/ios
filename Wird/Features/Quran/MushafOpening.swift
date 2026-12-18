@@ -10,12 +10,18 @@ struct MushafOpening: Identifiable {
     var passage: ClosedRange<Int>?
     /// The share of a Program it opens, which Done marks read. The free reading's place stays where it was.
     var share: ShareReading?
+    /// What was typed in Search where its words found the āyah, which the page marks.
+    var typed: String?
 
     /// The reading as it begins.
     var reading: MushafReading {
-        MushafReading(at: place.id, goingOnFrom: recent, lookingUp: passage, share: share.map { share in
+        var reading = MushafReading(at: place.id, goingOnFrom: recent, lookingUp: passage, share: share.map { share in
             .init(ayat: share.range.ayat.map(\.id).filter { $0 <= share.ayat.upperBound }, first: share.ayat.lowerBound)
         })
+        if let typed {
+            reading.find(place.id, typed: typed)
+        }
+        return reading
     }
 }
 

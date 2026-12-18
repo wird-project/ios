@@ -6,8 +6,8 @@ import WirdDomain
 /// The reader's bookmarks, and where readings outside any Program were left.
 @Observable
 public final class QuranPlaceStore {
-    /// One more than the tab shows, so that a mark taken back brings the tenth again.
-    static let recentPlacesKept = 11
+    /// Continue Reading shows the newest alone.
+    static let recentPlacesKept = 1
 
     /// In the reader's order, a new one first.
     public private(set) var bookmarks: [Bookmark] = []
@@ -24,7 +24,8 @@ public final class QuranPlaceStore {
         }
         database.follow(RecentPlaceRow.self) { [weak self] in
             guard let self else { return }
-            recentPlaces = try placeRows().map(\.place)
+            // An older build kept more: they wait for the next place kept to go.
+            recentPlaces = try placeRows().prefix(Self.recentPlacesKept).map(\.place)
         }
     }
 
@@ -79,9 +80,9 @@ public final class QuranPlaceStore {
         }
     }
 
-    /// Forgets one place.
-    public func removePlace(_ id: UUID) {
-        database.change { try database.delete(placeRows().filter { $0.id == id }) }
+    /// Forgets every place, the older ones an earlier build kept with them.
+    public func removePlaces() {
+        database.change { try database.delete(placeRows()) }
     }
 
     private func bookmarkRows() throws -> [BookmarkRow] {

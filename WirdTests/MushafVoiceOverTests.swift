@@ -117,6 +117,22 @@ extension OnScreen {
             }
         }
 
+        @Test func theTabIsSaidInItsRowsOrderAndItsFieldIsNamed() async throws {
+            let app = AppModels.bundledPreview(language: .english)
+            app.stores.places.bookmark(2255, true)
+            try await Screen.show(QuranView(), in: app) { screen in
+                try await screen
+                    .stop { $0 is UITextInput && $0.accessibilityLabel == "Sūrah, juzʾ, ḥizb, page or word" }
+                try await screen.says([
+                    "Your Programs [h]", "Add a Qur’an Reading [b]", "Bookmarks [h]", "All 1, Bookmarks [b]",
+                    "Al-Baqarah 255, Page 42, Juzʾ 3 [b]", "Sūrahs [b] [s]", "Juzʾ [b]", "Juzʾ 1 [h] [b]",
+                ])
+                let bookmark = try await screen.stop("Al-Baqarah 255, Page 42, Juzʾ 3")
+                #expect(bookmark.accessibilityCustomActions?.isEmpty == false, "its menu is offered as actions")
+                #expect(!screen.said.contains("none"))
+            }
+        }
+
         private func showMushaf(
             at ayahID: Int, in app: AppModels, _ read: @MainActor (Screen) async throws -> Void
         ) async throws {
