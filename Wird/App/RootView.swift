@@ -15,7 +15,7 @@ struct RootView: View {
     @AppStorage(SettingKey.firstOpen) private var firstOpen = FirstOpenStep.welcome
 
     private enum Place {
-        case today, library, quran, search
+        case today, library, quran
     }
 
     var body: some View {
@@ -60,11 +60,7 @@ struct RootView: View {
             Tab("Qur’an", image: "QuranTab", value: .quran) {
                 QuranView()
             }
-            Tab(value: .search, role: .search) {
-                SearchView()
-            }
         }
-        .tabViewSearchActivation(.searchTabSelection)
         .environment(\.showToday, ShowTodayAction { tab = .today })
         .task(id: corpus.quranRevision) { await search.prepare() }
         .onChange(of: corpus.quranRevision) { library.nameAgain() }

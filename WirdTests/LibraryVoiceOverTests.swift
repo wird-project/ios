@@ -96,13 +96,6 @@ extension OnScreen {
             }
         }
 
-        @Test func theSearchPageHasNoStopWithoutAName() async throws {
-            try await Screen.show(SearchView(), in: .bundledPreview(language: .english)) { screen in
-                try await screen.stop("Programs and texts")
-                #expect(!screen.said.contains("none"))
-            }
-        }
-
         @Test func theNotesAndANoteAreSaidInTheirOrder() async throws {
             let app = AppModels.bundledPreview(language: .english)
             let set = app.stores.notes.createSet(name: "Intentions")

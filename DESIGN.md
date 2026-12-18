@@ -449,9 +449,11 @@ Apple's, and so are the pressed, focused and disabled looks.
   cover, the name and the description step aside, so the results start under it.
 - **The Library's search field** is Apple's, as the Qurʾān tab's is: under the large title, hidden as the page scrolls,
   «Search Library», «Search» at the accessibility sizes. The bar's edge stays soft, with no line under it: iOS draws
-  a hard one under a field in the bar unless the page asks for the soft one, as the Qurʾān tab does. Touched, the page stays until a letter is typed; then the
-  Search tab's results less the Qurʾān take its place: Programs, Notes, Adhkar (owner). Back comes to the same
-  results; ✕ brings the Library back.
+  a hard one under a field in the bar unless the page asks for the soft one, as the Qurʾān tab does. Touched, the page
+  stays until a letter is typed; then the results take its place: Programs, Notes, Adhkar, the first three of each and
+  «All N» (owner). An āyah or a sūrah named gives the Programs that hold it, and the Qurʾān itself is searched on its
+  own tab. Back comes to the same results; ✕ brings the Library back.
+- **No Search tab** (owner): each tab searches what it holds, the Library and the Qurʾān.
 
 ### The ring and the progress line
 

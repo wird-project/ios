@@ -2,15 +2,16 @@ import XCTest
 
 final class LaunchUITests: XCTestCase {
     @MainActor
-    func testTheAppOpensOnItsFourTabs() {
+    func testTheAppOpensOnItsThreeTabs() {
         let app = XCUIApplication()
         app.launchArguments = ["-uiTesting", "-AppleLanguages", "(en)"]
         app.launch()
 
         XCTAssertTrue(app.tabBars.buttons["Today"].waitForExistence(timeout: 10))
-        for tab in ["Library", "Qur’an", "Search"] {
+        for tab in ["Library", "Qur’an"] {
             XCTAssertTrue(app.tabBars.buttons[tab].exists, tab)
         }
+        XCTAssertFalse(app.tabBars.buttons["Search"].exists, "the Library and the Qur’an search what they hold")
     }
 
     @MainActor

@@ -98,7 +98,7 @@ final class ArabicUITests: XCTestCase {
     }
 
     @MainActor
-    func testTheQuranAndSearchAreSaidInArabic() throws {
+    func testTheQuranAndTheLibrarysSearchAreSaidInArabic() throws {
         try needsQuran()
         let app = launched([])
         try app.tabBars.buttons[arabic("Qur’an")].tap()
@@ -122,14 +122,14 @@ final class ArabicUITests: XCTestCase {
         try close(app)
         try close(app)
 
-        try app.tabBars.buttons[arabic("Search")].tap()
+        try app.tabBars.buttons[arabic("Library")].tap()
         let field = app.searchFields.firstMatch
         XCTAssertTrue(field.waitForExistence(timeout: 5))
-        try assertIsArabic(app, "Search")
+        try assertIsArabic(app, "the Library")
         field.tap()
-        field.typeText("20\n")
+        field.typeText("2:255\n")
         XCTAssertTrue(app.cells.buttons.firstMatch.waitForExistence(timeout: 5))
-        try assertIsArabic(app, "what Search found")
+        try assertIsArabic(app, "what the Library's search found")
     }
 
     @MainActor

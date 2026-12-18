@@ -48,8 +48,6 @@ public enum SettingKey {
     public static let unsavedProgram = "unsavedProgram"
     /// What builds up to 8 left here: the Programs whose share was opened and not begun.
     public static let openedShares = "openedShares"
-    /// What was searched for, the newest first.
-    public static let recentSearches = "search.recent"
     /// The last known place's latitude.
     public static let latitude = "location.latitude"
     /// The last known place's longitude.

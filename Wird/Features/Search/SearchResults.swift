@@ -6,8 +6,7 @@ import WirdUI
 /// What a search found under its kinds, or that it found nothing.
 struct SearchResults: View {
     let found: SearchFound
-    @Binding var scope: SearchFound.Scope
-    let open: (SearchView.Opened) -> Void
+    let open: (FoundPage.Opened) -> Void
     /// Searches another word in place of the one typed.
     let suggest: (String) -> Void
 
@@ -17,11 +16,7 @@ struct SearchResults: View {
     private var typed: String { found.typed }
 
     var body: some View {
-        if let missing = found.missing {
-            NoSuchAyah(asked: missing)
-                .listRowSeparator(.hidden)
-            FoundRows(items: found.places) { FoundPlace(find: $0, typed: typed, open: open) }
-        } else if found.isEmpty, let nearest = found.nearest {
+        if found.isEmpty, let nearest = found.nearest {
             EmptyWords(title: "No Results for “\(typed)”", line: nil) {
                 Button { suggest(nearest) } label: {
                     Text("Did you mean “\(nearest)”?")
@@ -33,15 +28,12 @@ struct SearchResults: View {
             EmptyWords(title: "No Results for “\(typed)”", line: "Check the spelling, or try another word.")
                 .accessibilityElement(children: .combine)
                 .listRowSeparator(.hidden)
-        } else if found.kinds(in: scope).isEmpty {
-            EmptyWords(title: "No Results for “\(typed)”")
-                .listRowSeparator(.hidden)
         } else {
-            ForEach(found.kinds(in: scope), id: \.self) { kind in
+            ForEach(found.kinds, id: \.self) { kind in
                 heading(kind)
                     .listRowInsets(EdgeInsets(top: 20, leading: 16, bottom: 6, trailing: 16))
                     .listRowSeparator(.hidden)
-                FoundOfKind(kind: kind, found: found, most: found.shown(of: kind, in: scope), open: open)
+                FoundOfKind(kind: kind, found: found, most: SearchFound.shown, open: open)
             }
         }
     }
@@ -57,28 +49,24 @@ struct SearchResults: View {
                 .foregroundStyle(Color(.label))
                 .accessibilityAddTraits(.isHeader)
             Spacer(minLength: 0)
-            if count > found.shown(of: kind, in: scope) {
-                Button("All \(Numerals.string(count, in: locale))") {
-                    if kind == .programs, scope == .all {
-                        scope = .programs
-                    } else {
-                        open(.all(kind))
-                    }
-                }
-                .font(.body)
-                .buttonStyle(.borderless)
-                .foregroundStyle(.tint)
-                .accessibilityLabel(Text("\(Text("All \(Numerals.string(count, in: locale))")), \(Text(kind.title))"))
+            if count > SearchFound.shown {
+                Button("All \(Numerals.string(count, in: locale))") { open(.all(kind)) }
+                    .font(.body)
+                    .buttonStyle(.borderless)
+                    .foregroundStyle(.tint)
+                    .accessibilityLabel(
+                        Text("\(Text("All \(Numerals.string(count, in: locale))")), \(Text(kind.title))")
+                    )
             }
         }
     }
 }
 
-/// Every text of one kind that was found, in the book's or the muṣḥaf's order, under how many there are.
+/// Everything of one kind that was found, in the book's order, under how many texts there are.
 struct AllFound: View {
     let kind: SearchFound.Kind
     let found: SearchFound
-    let open: (SearchView.Opened) -> Void
+    let open: (FoundPage.Opened) -> Void
 
     var body: some View {
         List {
@@ -101,7 +89,6 @@ struct AllFound: View {
     private var count: Text? {
         switch kind {
         case .programs: nil
-        case .quran: Text("\(found.ayat.count) āyāt say “\(found.typed)”")
         case .adhkar: Text("\(found.adhkar.count) adhkar say “\(found.typed)”")
         case .notes: Text("notes \(found.notes.count)")
         }
@@ -113,7 +100,7 @@ private struct FoundOfKind: View {
     let kind: SearchFound.Kind
     let found: SearchFound
     let most: Int
-    let open: (SearchView.Opened) -> Void
+    let open: (FoundPage.Opened) -> Void
 
     @Environment(\.locale) private var locale
     @Environment(\.dynamicTypeSize) private var textSize
@@ -124,19 +111,17 @@ private struct FoundOfKind: View {
             FoundRows(items: Array(found.inPrograms.prefix(most))) { find in
                 switch find {
                 case let .collection(collection):
-                    NavigationLink(value: SearchView.Opened.collection(collection.id)) {
+                    NavigationLink(value: FoundPage.Opened.collection(collection.id)) {
                         CollectionRow(collection: collection)
                     }
                 case let .program(program):
-                    NavigationLink(value: SearchView.Opened.program(program.id)) {
+                    NavigationLink(value: FoundPage.Opened.program(program.id)) {
                         ProgramRow(
                             program: program, detail: program.detail(in: locale, isLarge: textSize.isAccessibilitySize)
                         )
                     }
                 }
             }
-        case .quran:
-            FoundRows(items: Array(found.quran.prefix(most))) { FoundPlace(find: $0, typed: found.typed, open: open) }
         case .adhkar:
             FoundRows(items: Array(found.adhkar.prefix(most))) { dhikr in
                 Button { open(.dhikr(dhikr.id)) } label: { DhikrWords(dhikr: dhikr, typed: found.typed) }
@@ -192,7 +177,6 @@ extension SearchFound.Kind {
     var title: LocalizedStringKey {
         switch self {
         case .programs: "Programs"
-        case .quran: "Qur’an"
         case .adhkar: "Adhkar"
         case .notes: "Notes"
         }

@@ -23,10 +23,7 @@ struct LibraryView: View {
             Group {
                 if let found {
                     List {
-                        SearchResults(
-                            found: found, scope: .constant(.library), open: { path.append($0) },
-                            suggest: { typed = $0 }
-                        )
+                        SearchResults(found: found, open: { path.append($0) }, suggest: { typed = $0 })
                     }
                     .listStyle(.plain)
                 } else {
@@ -40,11 +37,11 @@ struct LibraryView: View {
                 prompt: textSize.isAccessibilitySize ? Text("Search") : Text("Search Library")
             )
             .libraryPages { path.append($0) }
-            .navigationDestination(for: SearchView.Opened.self) { opened in
+            .navigationDestination(for: FoundPage.Opened.self) { opened in
                 FoundPage(opened: opened, found: found ?? SearchFound()) { path.append($0) }
             }
         }
-        .saysFound(found?.said(in: .library, locale: locale) ?? "", typed: found?.typed ?? "")
+        .saysFound(found?.said(in: locale) ?? "", typed: found?.typed ?? "")
         .task(id: "\(typed)\u{0}\(path.isEmpty)") { await find(typed.trimmingCharacters(in: .whitespaces)) }
     }
 
@@ -74,9 +71,7 @@ struct LibraryView: View {
             found = nil
             return
         }
-        if let found = await SearchSources.found(
-            typed, index: index, corpus: corpus, library: library, notes: notes, leavingTheQuran: true
-        ) {
+        if let found = await SearchSources.found(typed, index: index, corpus: corpus, library: library, notes: notes) {
             self.found = found
         }
     }
