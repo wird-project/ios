@@ -68,6 +68,18 @@ struct AppModelsTests {
         #expect(settings.stringArray(forKey: SettingKey.openedShares) == nil)
     }
 
+    @Test func onlyANewInstallReadsTheQuranFreelyOnLinen() {
+        let new = UserDefaults.ownForPreview()
+        AppLaunch.startNew(new)
+        #expect(new.string(forKey: SettingKey.freeGround).flatMap(ReadingGround.init) == .colour(.linen))
+        #expect(new.string(forKey: SettingKey.ground) == nil, "a Program still opens on its picture")
+
+        let inUse = UserDefaults.ownForPreview()
+        inUse.set(FirstOpenStep.done.rawValue, forKey: SettingKey.firstOpen)
+        AppLaunch.startNew(inUse)
+        #expect(inUse.string(forKey: SettingKey.freeGround) == nil)
+    }
+
     @Test(arguments: [WirdLanguage.english, .arabic]) func aProgramWithNoNameGoesByItsFirstPracticesWords(
         in language: WirdLanguage
     ) throws {

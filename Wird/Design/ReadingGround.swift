@@ -26,8 +26,9 @@ enum ReadingGround: Hashable {
         }
     }
 
+    /// The Qur'an's read freely, which has no picture.
     static let ofTheMushaf = [plain] + PageColour.allCases.map(colour)
-    /// The Qur'an's: a share's picture, or the page.
+    /// A share's: its Program's picture, or the page.
     static let ofTheQuran = [automatic] + ofTheMushaf
     /// The reading's own picture first, the page, then the pictures by mood and the other Programs' by their hour.
     static let ofTheReadingScreen = ofTheQuran + Mood.allCases.map(mood) + ProgramPicture.byTheHour
@@ -41,6 +42,11 @@ enum ReadingGround: Hashable {
         case .colour, .mood: .init(String.LocalizationValue(rawValue.capitalized))
         case let .program(name): .init(String.LocalizationValue("ground." + name))
         }
+    }
+
+    /// This ground where it is one of the choices, and the other where it is not.
+    func among(_ choices: [Self], else other: Self) -> Self {
+        choices.contains(self) ? self : other
     }
 
     /// `programPicture` is what Picture shows.

@@ -252,6 +252,7 @@ final class QuranUITests: XCTestCase {
         openSheet()
         XCTAssertTrue(app.buttons["Sand"].firstMatch.isSelected)
         XCTAssertFalse(app.buttons["Serene"].exists)
+        XCTAssertFalse(app.buttons["Picture"].exists, "read freely there is no picture")
         choose("Slate", drops: false)
         XCTAssertTrue(place.exists)
     }

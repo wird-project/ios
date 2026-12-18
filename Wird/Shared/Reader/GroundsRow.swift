@@ -12,20 +12,17 @@ struct GroundsRow: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var position = ScrollPosition(idType: ReadingGround.self)
 
-    /// A picture chosen in a Program is «Picture» in the Qur'an.
-    private var current: ReadingGround { choices.contains(ground) ? ground : .automatic }
-
     var body: some View {
         ScrollView(.horizontal) {
             HStack(spacing: 10) {
                 ForEach(Array(choices.enumerated()), id: \.element) { index, choice in
                     Button { choose(choice) } label: {
-                        GroundTile(ground: choice, isChosen: choice == current, programPicture: programPicture)
+                        GroundTile(ground: choice, isChosen: choice == ground, programPicture: programPicture)
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(choice.name)
                     .accessibilityValue("\((index + 1).written(in: locale)) of \(choices.count.written(in: locale))")
-                    .accessibilityAddTraits(choice == current ? .isSelected : [])
+                    .accessibilityAddTraits(choice == ground ? .isSelected : [])
                 }
             }
             .scrollTargetLayout()
@@ -34,7 +31,7 @@ struct GroundsRow: View {
         .scrollIndicators(.hidden)
         .contentMargins(.horizontal, 16, for: .scrollContent)
         .accessibilityElement(children: .contain)
-        .onAppear { position.scrollTo(id: current, anchor: .center) }
+        .onAppear { position.scrollTo(id: ground, anchor: .center) }
     }
 
     private func choose(_ choice: ReadingGround) {
@@ -77,7 +74,6 @@ private struct GroundTile: View {
 
     private var colour: GroundColour? { ground.colour(in: scheme, contrast) }
 
-    /// «Picture» with no picture, the Qur'an read freely, reads on the plain page.
     private var shown: ProgramPicture? { colour == nil ? ground.picture(for: programPicture) : nil }
 
     @ViewBuilder private var picture: some View {

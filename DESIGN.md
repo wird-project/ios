@@ -519,8 +519,10 @@ first and on the view chosen last after that. The Qurʾān read freely opens on 
   `tile` corner and their name on them (owner). The chosen one keeps its size: a ring of 3 in `.primary` on its edge, and
   its picture 6 in. The plain one has an edge in `.separator`, a colour one of its text at 25 %.
 - **Which grounds.** First Picture, the Program's own, then Default, the plain page, then the four colours. A Program has
-  the other pictures after them. The Qurʾān takes no other Program's picture. Read freely it has no picture, so Picture
-  is the plain page there (owner).
+  the other pictures after them. The Qurʾān takes no other Program's picture. Read freely it has no picture, so its row
+  begins with Default (owner).
+- **Chosen at first.** Picture in a Program. The Qurʾān read freely starts on Linen in a new install, and stays on
+  Default where the app was already in use (owner).
 
 ### The muṣḥaf
 

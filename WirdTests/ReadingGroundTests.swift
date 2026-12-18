@@ -15,6 +15,13 @@ struct ReadingGroundTests {
         #expect(ReadingGround.ofTheMushaf.map(\.rawValue) == ["plain", "slate", "linen", "sand", "ivory"])
     }
 
+    @Test func aGroundThatIsNotOfferedGivesWayToTheOther() {
+        let free = ReadingGround.ofTheMushaf
+        #expect(ReadingGround.colour(.sand).among(free, else: .colour(.linen)) == .colour(.sand))
+        #expect(ReadingGround.automatic.among(free, else: .colour(.linen)) == .colour(.linen))
+        #expect(ReadingGround.mood(.warm).among(ReadingGround.ofTheQuran, else: .automatic) == .automatic)
+    }
+
     @Test func everyProgramsPictureIsThereOnce() {
         let colours = reading.filter { $0.colour(in: .light, .standard) != nil }
         let pictures = reading.filter { $0.picture(for: nil) != nil }

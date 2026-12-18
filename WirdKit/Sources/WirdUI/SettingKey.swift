@@ -17,6 +17,8 @@ public enum SettingKey {
     public static let vibration = "reading.vibration"
     /// What a reading stands on.
     public static let ground = "reading.ground"
+    /// What the Qurʾān read freely stands on while the ground chosen is none of its own. Only a new install keeps one.
+    public static let freeGround = "reading.ground.free"
     /// How a Program is read, Lines, Scroll or Page.
     public static let programView = "reading.view.program"
     /// How a Program of the Qurʾān is read. The Qurʾān read freely always opens in Page.

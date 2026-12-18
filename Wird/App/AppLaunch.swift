@@ -25,6 +25,7 @@ final class AppLaunch {
         #else
             settings = .standard
         #endif
+        Self.startNew(settings)
         open()
     }
 
@@ -77,6 +78,12 @@ final class AppLaunch {
             }
         #endif
         return Corpus(language: .app, download: download, makeReader: makeReader)
+    }
+
+    /// A new install reads the Qurʾān freely on Linen. One that is past the welcome stays on the plain page.
+    static func startNew(_ settings: UserDefaults) {
+        guard settings.object(forKey: SettingKey.firstOpen) == nil else { return }
+        settings.set(ReadingGround.colour(.linen).rawValue, forKey: SettingKey.freeGround)
     }
 
     /// Builds up to 8 kept two things of the reader's in the settings. A new Program not saved yet goes, and the shares

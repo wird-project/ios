@@ -27,7 +27,8 @@ struct QuranReader: View {
     @AppStorage(SettingKey.quranProgramView) private var programMode = ReadingMode.ofPrograms
     /// Read freely, the Qur'an opens on its pages every time.
     @State private var freeMode = ReadingMode.page
-    @AppStorage(SettingKey.ground) private var ground = ReadingGround.automatic
+    @AppStorage(SettingKey.ground) private var chosenGround = ReadingGround.automatic
+    @AppStorage(SettingKey.freeGround) private var freeGround = ReadingGround.plain
     @AppStorage(SettingKey.mushafArabic) private var arabic = true
     @AppStorage(SettingKey.mushafTranslation) private var translation = true
 
@@ -60,9 +61,13 @@ struct QuranReader: View {
     /// A share stands on its Program's picture; the Qur'an read freely has none.
     private var picture: ProgramPicture? { share.map { pictures.picture(of: $0.opening.program) } }
 
+    private var grounds: [ReadingGround] { share == nil ? ReadingGround.ofTheMushaf : ReadingGround.ofTheQuran }
+
+    /// A picture chosen in a Program is the share's own in a share, and none read freely.
+    private var ground: ReadingGround { chosenGround.among(grounds, else: share == nil ? freeGround : .automatic) }
+
     private var backdrop: Backdrop {
-        let ground = ReadingGround.ofTheQuran.contains(ground) ? ground : .automatic
-        return Backdrop(picture: ground.picture(for: picture), colour: ground.colour(in: phone, contrast))
+        Backdrop(picture: ground.picture(for: picture), colour: ground.colour(in: phone, contrast))
     }
 
     var body: some View {
@@ -212,7 +217,10 @@ struct QuranReader: View {
         case .search:
             MushafSearch(choose: jump).environment(\.goesOnlyTo, reading.share?.bounds)
         case .settings:
-            ThemesSheet(mode: mode, ground: $ground, choices: ReadingGround.ofTheQuran, programPicture: picture) {
+            ThemesSheet(
+                mode: mode, ground: Binding { ground } set: { chosenGround = $0 }, choices: grounds,
+                programPicture: picture
+            ) {
                 if !isPage {
                     TextSection(arabic: $arabic, translation: $translation)
                 }
